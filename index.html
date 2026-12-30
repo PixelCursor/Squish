@@ -55,9 +55,29 @@
         document.documentElement.dataset.theme = dark ? "dark" : "light";
       } catch (e) {}
     </script>
+    <style>
+      /* In the HTML for crawlers and readers without JavaScript; the app replaces it at start.
+         It waits a moment before it shows, so a normal load never flashes it. */
+      .boot-intro { max-width: 34rem; margin: 0; padding: 1.5rem; font-size: 0.875rem; line-height: 1.6; max-height: 100%; box-sizing: border-box; overflow: auto; color: var(--color-muted); animation: boot-intro-in 0s 1.5s both !important; }
+      .boot-intro h1 { margin: 0 0 0.5rem; font-size: 1.125rem; font-weight: 600; line-height: 1.4; color: var(--color-ink); }
+      .boot-intro p { margin: 0 0 0.75rem; }
+      .boot-intro ul { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; margin: 0; padding: 0; list-style: none; }
+      .boot-intro a { color: inherit; text-decoration: underline; }
+      @keyframes boot-intro-in { from { visibility: hidden; } }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <main class="boot-intro">
+        <h1>Squish: convert, shrink, edit and trace images</h1>
+        <p>Squish is one workbench with five tools, for anyone who needs an image in another format, smaller, fixed up or traced: Convert and Edit for images, Trace, Optimize and Draw for vector graphics.</p>
+        <p>It reads JPEG, PNG, WebP, AVIF, HEIC and more, and can shrink a file to a target size.</p>
+        <p>Free and open source. Everything happens in your browser: your images are never uploaded, and it works offline once installed.</p>
+        <ul>
+          <li><a href="https://pixel-cursor.com" target="_blank" rel="noopener noreferrer">PixelCursor</a></li>
+        </ul>
+      </main>
+    </div>
     <noscript>Squish needs JavaScript. It converts, shrinks and edits your images right in your browser, so they never leave your device.</noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
